@@ -1,0 +1,8 @@
+Hello, welcome to Python file reading practice.
+Python is an amazing programming language.
+You can read and write files easily.
+This file contains multiple lines of text.
+Each line is separate and can be processed individually.
+Have fun learning Python!
+123 456 789
+Apples, Oranges, Bananas
