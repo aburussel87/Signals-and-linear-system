@@ -3,7 +3,7 @@ import face_recognition
 import pygame
 
 pygame.mixer.init()
-alert_sound = pygame.mixer.Sound("/Users/aburussel/Documents/Signals and linear system/face recognition/ding-dong.mp3")
+alert_sound = pygame.mixer.Sound("/Users/aburussel/My PC/Repository/signals-and-linear-system/face recognition/ding-dong.mp3")
 
 
 cap = cv2.VideoCapture(0)
