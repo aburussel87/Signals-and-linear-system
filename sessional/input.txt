@@ -1,0 +1,7 @@
+6
+spike 3 3
+noise 1 5
+spike 2 3
+pulse 4 1
+noise 2 2
+pulse 3 2
