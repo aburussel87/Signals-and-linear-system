@@ -54,26 +54,26 @@ class CFT2D:
         dy = self.y[1] - self.y[0] if len(self.y) > 1 else 1
 
         # Fubinis Theorem:
-        # Ex = np.exp(-2j * np.pi * np.outer(u,self.x))
-        # Ey = np.exp(-2j * np.pi * np.outer(v,self.y))
-        # F = Ey @ self.I @  Ex.T
-        # F = F * dx * dy
-        # real = np.real(F)
-        # imaginary = np.imag(F)
+        Ex = np.exp(-2j * np.pi * np.outer(u,self.x))
+        Ey = np.exp(-2j * np.pi * np.outer(v,self.y))
+        F = Ey @ self.I @  Ex.T
+        F = F * dx * dy
+        real = np.real(F)
+        imaginary = np.imag(F)
 
-        count = 0
-        for i in range(rows):
-            for j in range(cols):
-                for y in range(rows):
-                    #cos and sin terms - (for exponent)
-                    # count += 1
-                    # print(f"current count: {count}",end='\r')
-                    cos= np.cos(2 * np.pi * ((u[j] * self.x) + (v[i] * self.y[y])))
-                    sin= np.sin(2 * np.pi * (u[j] * self.x + v[i] * self.y[y]))
-                    real_integrand = self.I[y, :] * cos
-                    imaginary_integrand = self.I[y, :] * sin
-                    real[i, j] += np.trapezoid(real_integrand, self.x) * dy
-                    imaginary[i, j] -= np.trapezoid(imaginary_integrand, self.x) * dy
+        # count = 0
+        # for i in range(rows):
+        #     for j in range(cols):
+        #         for y in range(rows):
+        #             #cos and sin terms - (for exponent)
+        #             # count += 1
+        #             # print(f"current count: {count}",end='\r')
+        #             cos= np.cos(2 * np.pi * ((u[j] * self.x) + (v[i] * self.y[y])))
+        #             sin= np.sin(2 * np.pi * (u[j] * self.x + v[i] * self.y[y]))
+        #             real_integrand = self.I[y, :] * cos
+        #             imaginary_integrand = self.I[y, :] * sin
+        #             real[i, j] += np.trapezoid(real_integrand, self.x) * dy
+        #             imaginary[i, j] -= np.trapezoid(imaginary_integrand, self.x) * dy
 
         self.real = real
         self.imaginary = imaginary
@@ -137,22 +137,22 @@ class InverseCFT2D:
         dv = v[1] - v[0] if len(v) > 1 else 1
 
         # Fubinis Theorem
-        # F = self.real + 1j * self.imag
-        # Ex = np.exp(2j * np.pi * np.outer(self.x, u))   
-        # Ey = np.exp(2j * np.pi * np.outer(self.y, v))   
-        # I = Ey @ F @ Ex.T
-        # I = I * du * dv
+        F = self.real + 1j * self.imag
+        Ex = np.exp(2j * np.pi * np.outer(u, self.x))  
+        Ey = np.exp(2j * np.pi * np.outer(v, self.y))  
+        I = Ey.T @ F @ Ex
+        I = np.real(I) * du * dv
 
-        count = 0
-        for yi in range(rows):
-            for xi in range(cols):
-                for vi in range(rows):
-                    # count += 1
-                    # print(f"Current count: {count}",end='\r')
-                    cos = np.cos(2 * np.pi * ((u * self.x[xi]) + (v[vi] * self.y[yi])))
-                    sin = np.sin(2 * np.pi * (u * self.x[xi] + v[vi] * self.y[yi]))
-                    integrand = (self.real[vi, :] * cos - self.imag[vi, :] * sin)
-                    I[yi, xi] += np.trapezoid(integrand, u) * dv
+        # count = 0
+        # for yi in range(rows):
+        #     for xi in range(cols):
+        #         for vi in range(rows):
+        #             # count += 1
+        #             # print(f"Current count: {count}",end='\r')
+        #             cos = np.cos(2 * np.pi * ((u * self.x[xi]) + (v[vi] * self.y[yi])))
+        #             sin = np.sin(2 * np.pi * (u * self.x[xi] + v[vi] * self.y[yi]))
+        #             integrand = (self.real[vi, :] * cos - self.imag[vi, :] * sin)
+        #             I[yi, xi] += np.trapezoid(integrand, u) * dv
 
 
         return I
@@ -161,7 +161,7 @@ class InverseCFT2D:
 # =====================================================
 # Main Execution (Task 2)
 # =====================================================
-img = ContinuousImage("Offline on CFT/noisy_image.png")
+img = ContinuousImage("Offline on CFT/rahat.jpg")
 img.show("Original Image")
 
 print("Calculating 2D Continuous FT.....")
